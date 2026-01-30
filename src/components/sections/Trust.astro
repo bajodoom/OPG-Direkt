@@ -1,0 +1,133 @@
+---
+// Brand accent
+const ACCENT = "#7bc846";
+
+const trustPoints = [
+  {
+    title: "Razvijeno od Starlight2",
+    description: "Godine iskustva u razvoju stabilnih i sigurnih digitalnih rješenja za poslovne klijente.",
+    icon: "🏢"
+  },
+  {
+    title: "Sigurnost na prvom mjestu",
+    description: "Enterprise-level sigurnost podataka, zaštita privatnosti i usklađenost s GDPR regulativom.",
+    icon: "🔒"
+  },
+  {
+    title: "Lokalni fokus, globalna kvaliteta",
+    description: "Rješenje prilagođeno hrvatskom tržištu s internacionalnim standardima kvalitete.",
+    icon: "🌍"
+  },
+  {
+    title: "Dugoročna podrška",
+    description: "Stalno razvijamo platformu, dodajemo nove funkcionalnosti i pružamo tehničku podršku.",
+    icon: "🛠️"
+  }
+];
+
+const stats = [
+  { number: "99.9%", label: "Uptime" },
+  { number: "24/7", label: "Podrška" },
+  { number: "ISO", label: "Certifikati" },
+  { number: "GDPR", label: "Usklađenost" }
+];
+---
+
+<section class="py-20 lg:py-32 bg-white">
+  <div class="container">
+    <div class="mx-auto max-w-4xl text-center mb-16">
+      <h2 class="text-3xl font-bold text-gray-900 md:text-4xl lg:text-5xl mb-6">
+        Pouzdanost koju možete izgraditi
+      </h2>
+      <p class="text-lg text-gray-600 md:text-xl">
+        Razvijeno kao stabilno, sigurno i dugoročno rješenje za lokalne zajednice.
+        OPG Direkt je osmišljen za stvarnu primjenu – ne eksperiment.
+      </p>
+    </div>
+
+    <!-- Trust points grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-16">
+      {trustPoints.map((point, index) => (
+        <div class="flex gap-6 items-start group">
+          <!-- Icon -->
+          <div class="flex-shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform duration-300">
+            {point.icon}
+          </div>
+          
+          <!-- Content -->
+          <div>
+            <h3 class="text-xl font-semibold text-gray-900 mb-3 group-hover:text-green-700 transition-colors">
+              {point.title}
+            </h3>
+            <p class="text-gray-600 leading-relaxed">
+              {point.description}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Stats bar -->
+    <div class="bg-gradient-to-r from-green-50 to-blue-50 rounded-3xl p-8 mb-16">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        {stats.map((stat, index) => (
+          <div class="group">
+            <div class="text-3xl font-bold text-green-600 mb-2 group-hover:scale-110 transition-transform duration-300">
+              {stat.number}
+            </div>
+            <div class="text-sm text-gray-600 font-medium">
+              {stat.label}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Trust badges -->
+    <div class="text-center">
+      <div class="inline-flex items-center gap-6 px-8 py-4 bg-gray-50 rounded-full border border-gray-200">
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-green-500 animate-pulse"></div>
+          <span class="text-sm font-medium text-gray-700">Enterprise Ready</span>
+        </div>
+        <div class="w-px h-4 bg-gray-300"></div>
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-blue-500"></div>
+          <span class="text-sm font-medium text-gray-700">Production Tested</span>
+        </div>
+        <div class="w-px h-4 bg-gray-300"></div>
+        <div class="flex items-center gap-2">
+          <div class="w-3 h-3 rounded-full bg-purple-500"></div>
+          <span class="text-sm font-medium text-gray-700">Fully Supported</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  
+  @media (min-width: 640px) {
+    .container {
+      padding: 0 32px;
+    }
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  
+  .animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+</style>

@@ -1,0 +1,112 @@
+---
+import Image from "astro/components/Image.astro";
+
+// Icons for steps
+import step1Icon from "../../assets/icons/centralised_orders_192x192.png";
+import step2Icon from "../../assets/icons/smart_delivery_192x192.png";
+import step3Icon from "../../assets/icons/notification_192x192.png";
+import step4Icon from "../../assets/icons/analytics_192x192.png";
+
+// Brand accent
+const ACCENT = "#7bc846";
+
+const steps = [
+  {
+    number: "01",
+    icon: step1Icon,
+    title: "OPG-ovi objavljuju proizvode i dostupnost",
+    description: "Jednostavno upravljanje proizvodima, cijenama i terminima kroz intuitivno sučelje."
+  },
+  {
+    number: "02", 
+    icon: step2Icon,
+    title: "Kupci naručuju kroz aplikaciju",
+    description: "Pregledna ponuda lokalnih proizvoda na jednom mjestu s jednostavnom kupnjom."
+  },
+  {
+    number: "03",
+    icon: step3Icon,
+    title: "Sustav upravlja dostavom",
+    description: "Zone dostave, termini, vozila i obavijesti – sve automatizirano i transparentno."
+  },
+  {
+    number: "04",
+    icon: step4Icon,
+    title: "Administrator ima potpuni pregled",
+    description: "Narudžbe, prodavači, analitika i izvještaji u realnom vremenu za optimalnu kontrolu."
+  }
+];
+---
+
+<section id="kako-radi" class="py-20 lg:py-32 bg-white">
+  <div class="container">
+    <div class="mx-auto max-w-4xl text-center mb-16">
+      <h2 class="text-3xl font-bold text-gray-900 md:text-4xl lg:text-5xl mb-6">
+        Kako funkcionira OPG Direkt
+      </h2>
+      <p class="text-lg text-gray-600 md:text-xl">
+        Jednostavan proces od narudžbe do isporuke – sve u jednom sustavu
+      </p>
+    </div>
+
+    <!-- Steps grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-6xl mx-auto">
+      {steps.map((step, index) => (
+        <div class="flex gap-6 items-start group">
+          <!-- Step number -->
+          <div class="flex-shrink-0">
+            <div class="w-16 h-16 rounded-full bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center text-2xl font-bold text-green-600 border-2 border-green-200 group-hover:border-green-400 transition-colors">
+              {step.number}
+            </div>
+          </div>
+          
+          <!-- Step content -->
+          <div class="flex-1">
+            <!-- Icon and title -->
+            <div class="flex items-center gap-4 mb-3">
+              <div class="w-12 h-12 rounded-lg bg-green-50 flex items-center justify-center">
+                <Image src={step.icon} alt={step.title} class="w-8 h-8" />
+              </div>
+              <h3 class="text-xl font-semibold text-gray-900">
+                {step.title}
+              </h3>
+            </div>
+            
+            <!-- Description -->
+            <p class="text-gray-600 leading-relaxed">
+              {step.description}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Visual flow indicator -->
+    <div class="mt-16 text-center">
+      <div class="inline-flex items-center gap-2 text-gray-400">
+        <div class="w-2 h-2 rounded-full bg-green-500"></div>
+        <div class="w-16 h-0.5 bg-gray-300"></div>
+        <div class="w-2 h-2 rounded-full bg-green-500"></div>
+        <div class="w-16 h-0.5 bg-gray-300"></div>
+        <div class="w-2 h-2 rounded-full bg-green-500"></div>
+        <div class="w-16 h-0.5 bg-gray-300"></div>
+        <div class="w-2 h-2 rounded-full bg-green-500"></div>
+      </div>
+      <p class="mt-3 text-sm text-gray-500">Cijeli proces integriran u jednu platformu</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  
+  @media (min-width: 640px) {
+    .container {
+      padding: 0 32px;
+    }
+  }
+</style>

@@ -1,0 +1,332 @@
+---
+import Image from "astro/components/Image.astro";
+
+// App store badges
+import googlePlayBadge from "../../assets/logos/google-play-badge.png";
+import appStoreBadge from "../../assets/logos/iOS-store.png";
+
+// App screenshots
+import app1 from "../../assets/sections/app_1.webp";
+import app2 from "../../assets/sections/app_2.webp";
+import app3 from "../../assets/sections/app_3.webp";
+import app4 from "../../assets/sections/app_4.webp";
+
+// Phone frame
+import phoneFrame from "../../assets/images/phone_frame.webp";
+
+// Brand accent
+const ACCENT = "#7bc846";
+
+const features = [
+  {
+    title: "Jednostavno naručivanje",
+    description:
+      "Intuitivno sučelje za brzo pronalaženje i naručivanje lokalnih proizvoda.",
+  },
+  {
+    title: "Praćenje narudžbi",
+    description: "Real-time praćenje statusa narudžbe od prijema do dostave.",
+  },
+  {
+    title: "Sigurno plaćanje",
+    description: "Više načina plaćanja s potpunom sigurnošću transakcija.",
+  },
+  {
+    title: "Obavijesti",
+    description:
+      "Trenutne obavijesti o novim proizvodima, narudžbama i dostavi.",
+  },
+];
+---
+
+<section id="mobilna-aplikacija" class="py-20 lg:py-32 bg-gray-50">
+  <div class="container">
+    <div class="mx-auto max-w-4xl text-center mb-16">
+      <h2 class="text-3xl font-bold text-gray-900 md:text-4xl lg:text-5xl mb-6">
+        Sve na dlanu
+      </h2>
+      <p class="text-lg text-gray-600 md:text-xl mb-8">
+        OPG Direkt mobilna aplikacija omogućuje kupcima jednostavno naručivanje,
+        a OPG-ovima i administratorima potpunu kontrolu nad ponudom i isporukom.
+      </p>
+
+      <!-- Store badges -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a
+          href="https://play.google.com/store/apps/details?id=hr.s2.opgdirektcustomerapp&hl=en"
+          target="_blank"
+          class="group inline-flex items-center gap-3 px-6 py-3 bg-black text-white rounded-xl hover:bg-gray-800 transition-colors"
+        >
+          <Image
+            src={googlePlayBadge}
+            alt="Get it on Google Play"
+            class="h-10 w-auto"
+          />
+          <div class="text-left">
+            <div class="text-xs opacity-80">DOSTUPNO NA</div>
+            <div class="text-sm font-semibold">Google Play</div>
+          </div>
+        </a>
+
+        <div
+          href="https://apps.apple.com/hr/app/opgdirekt/id1484784116"
+          target="_blank"
+          class="inline-flex items-center gap-3 px-6 py-3 bg-gray-200 text-gray-500 rounded-xl cursor-not-allowed"
+        >
+          <Image
+            src={appStoreBadge}
+            alt="Get it on App Store"
+            class="h-10 w-auto"
+          />
+          <div class="text-left">
+            <div class="text-xs opacity-60">DOSTUPNO NA</div>
+            <div class="text-sm font-semibold">App Store</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- App screenshots and features -->
+    <div
+      class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto"
+    >
+      <!-- Animated Phone Frame -->
+      <div class="relative flex justify-center items-center">
+        <div class="relative w-80 h-[600px] md:w-96 md:h-[650px]">
+          <!-- Phone Frame -->
+          <Image
+            src={phoneFrame}
+            alt="Phone frame"
+            class="absolute inset-0 w-full h-full z-10 pointer-events-none"
+            width={384}
+            height={650}
+            style="--fit: contain; --pos: center;"
+            loading="lazy"
+            decoding="async"
+          />
+
+          <!-- Animated Screenshots Container -->
+          <div
+            class="absolute inset-2 md:inset-3 overflow-hidden rounded-[1.5rem] bg-black"
+          >
+            <div class="phone-carousel relative w-full h-full">
+              <!-- Screens -->
+              <div
+                class="phone-screen absolute inset-0 opacity-100 transition-opacity duration-1000 ease-in-out"
+              >
+                <Image
+                  src={app1}
+                  alt="OPG Direkt app screenshot 1"
+                  class="w-full h-full object-cover scale-95"
+                  width={320}
+                  height={650}
+                  style="--fit: cover; --pos: center;"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div
+                class="phone-screen absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out"
+              >
+                <Image
+                  src={app2}
+                  alt="OPG Direkt app screenshot 2"
+                  class="w-full h-full object-cover scale-95"
+                  width={320}
+                  height={650}
+                  style="--fit: cover; --pos: center;"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div
+                class="phone-screen absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out"
+              >
+                <Image
+                  src={app3}
+                  alt="OPG Direkt app screenshot 3"
+                  class="w-full h-full object-cover scale-95"
+                  width={320}
+                  height={650}
+                  style="--fit: cover; --pos: center;"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div
+                class="phone-screen absolute inset-0 opacity-0 transition-opacity duration-1000 ease-in-out"
+              >
+                <Image
+                  src={app4}
+                  alt="OPG Direkt app screenshot 4"
+                  class="w-full h-full object-cover scale-95"
+                  width={320}
+                  height={650}
+                  style="--fit: cover; --pos: center;"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Indicators -->
+          <div
+            class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex gap-2 z-20"
+          >
+            <div
+              class="progress-dot w-2 h-2 bg-white rounded-full opacity-100 transition-opacity duration-300"
+            >
+            </div>
+            <div
+              class="progress-dot w-2 h-2 bg-white/50 rounded-full opacity-50 transition-opacity duration-300"
+            >
+            </div>
+            <div
+              class="progress-dot w-2 h-2 bg-white/50 rounded-full opacity-50 transition-opacity duration-300"
+            >
+            </div>
+            <div
+              class="progress-dot w-2 h-2 bg-white/50 rounded-full opacity-50 transition-opacity duration-300"
+            >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features list -->
+      <div class="space-y-6">
+        {
+          features.map((feature, index) => (
+            <div class="flex gap-4 group">
+              <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center text-green-600 font-bold text-lg group-hover:scale-110 transition-transform">
+                {index + 1}
+              </div>
+              <div>
+                <h3 class="text-lg font-semibold text-gray-900 mb-2 group-hover:text-green-700 transition-colors">
+                  {feature.title}
+                </h3>
+                <p class="text-gray-600 leading-relaxed">
+                  {feature.description}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Bottom stats -->
+    <div class="mt-20 text-center">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-3xl mx-auto">
+        <div class="text-center">
+          <div class="text-3xl font-bold text-green-600 mb-2">4.8⭐</div>
+          <div class="text-sm text-gray-600">Ocjena korisnika</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-green-600 mb-2">10K+</div>
+          <div class="text-sm text-gray-600">Preuzimanja</div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-bold text-green-600 mb-2">24/7</div>
+          <div class="text-sm text-gray-600">Podrška</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding: 0 32px;
+    }
+  }
+
+  /* Phone carousel animation */
+  .phone-carousel {
+    position: relative;
+  }
+
+  .phone-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .phone-screen.active {
+    opacity: 1;
+  }
+
+  .phone-screen:not(.active) {
+    opacity: 0;
+  }
+
+  .progress-dot.active {
+    opacity: 1;
+    background-color: white;
+  }
+
+  .progress-dot:not(.active) {
+    opacity: 0.5;
+    background-color: rgba(255, 255, 255, 0.5);
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const screens = document.querySelectorAll(".phone-screen");
+    const dots = document.querySelectorAll(".progress-dot");
+    let currentScreen = 0;
+    const totalScreens = screens.length;
+
+    function showScreen(index) {
+      // Hide all screens
+      screens.forEach((screen) => {
+        screen.classList.remove("active");
+        screen.style.opacity = "0";
+      });
+
+      // Hide all dots
+      dots.forEach((dot) => {
+        dot.classList.remove("active");
+        dot.style.opacity = "0.5";
+      });
+
+      // Show current screen
+      screens[index].classList.add("active");
+      screens[index].style.opacity = "1";
+
+      // Show current dot
+      dots[index].classList.add("active");
+      dots[index].style.opacity = "1";
+    }
+
+    function nextScreen() {
+      currentScreen = (currentScreen + 1) % totalScreens;
+      showScreen(currentScreen);
+    }
+
+    // Initial screen
+    showScreen(0);
+
+    // Auto-advance every 3 seconds
+    setInterval(nextScreen, 3000);
+
+    // Optional: Add click handlers for dots
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        currentScreen = index;
+        showScreen(currentScreen);
+      });
+    });
+  });
+</script>

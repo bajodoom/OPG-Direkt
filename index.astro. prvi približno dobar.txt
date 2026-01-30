@@ -1,0 +1,628 @@
+ <section class="relative overflow-hidden">
+      <!-- soft gradients -->
+      <!-- <div class="pointer-events-none absolute inset-0">
+        <div
+          class="absolute -top-48 left-1/2 h-[560px] w-[560px] -translate-x-1/2 rounded-full bg-emerald-400/20 blur-3xl"
+        >
+        </div>
+        <div
+          class="absolute -bottom-56 left-10 h-[520px] w-[520px] rounded-full bg-lime-400/15 blur-3xl"
+        >
+        </div>
+        <div
+          class="absolute -right-24 top-24 h-[420px] w-[420px] rounded-full bg-sky-400/15 blur-3xl"
+        >
+        </div>
+      </div>
+
+      <div
+        class="relative mx-auto max-w-6xl px-6 pt-14 pb-16 md:pt-20 md:pb-24"
+      >
+        <div class="grid items-center gap-12 lg:grid-cols-2">-->
+      <!-- left -->
+      <!-- <div>
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/70 px-4 py-2 text-xs font-semibold text-gray-700"
+        >
+          Digitalna platforma za lokalnu prodaju
+          <span class="h-1 w-1 rounded-full bg-emerald-500"></span>
+          OPG • Kupci • Logistika
+        </div>
+
+        <h1
+          class="mt-6 text-4xl font-extrabold tracking-tight text-gray-900 md:text-6xl"
+        >
+          OPG Direkt
+        </h1>
+
+        <p class="mt-5 max-w-2xl text-lg text-gray-700 md:text-xl">
+          Digitalna platforma koja povezuje OPG-ove, kupce i logistiku – od
+          narudžbe do isporuke, u jednom sustavu.
+        </p>
+
+        <p class="mt-5 max-w-2xl text-gray-600">
+          Centralizirajte prodaju, upravljajte dostavom i ponudite kupcima
+          jednostavno iskustvo kupnje lokalnih proizvoda – bez posrednika i bez
+          kaosa.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a
+            class="inline-flex items-center justify-center rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:opacity-90"
+            href="#app"
+          >
+            Preuzmi aplikaciju
+          </a>
+          <a
+            class="inline-flex items-center justify-center rounded-full border border-black/10 px-6 py-3 text-sm font-semibold text-black hover:bg-black/5"
+            href="#kontakt"
+          >
+            Zatraži prezentaciju
+          </a>
+        </div>
+
+        <div
+          class="mt-8 flex flex-wrap items-center gap-3 text-xs text-gray-500"
+        >
+          <span
+            class="rounded-full border border-black/10 bg-white/70 px-3 py-1"
+            >Brže naručivanje</span
+          >
+          <span
+            class="rounded-full border border-black/10 bg-white/70 px-3 py-1"
+            >Manje troškova dostave</span
+          >
+          <span
+            class="rounded-full border border-black/10 bg-white/70 px-3 py-1"
+            >Više kontrole</span
+          >
+        </div>
+      </div>-->
+
+      <!-- right -->
+      <!-- <div class="relative">
+        <div
+          class="relative overflow-hidden rounded-3xl border border-black/10 bg-white/60 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.12)] backdrop-blur"
+        >
+          <video
+            class="h-[320px] w-full rounded-2xl object-cover md:h-[360px]"
+            src={heroVideo}
+            autoplay
+            muted
+            loop
+            playsinline></video>
+
+          <div
+            class="pointer-events-none absolute -bottom-10 left-1/2 w-[360px] -translate-x-1/2 md:w-[420px]"
+          >
+            <img
+              src={mobilePrev}
+              alt="OPG Direkt mobile preview"
+              class="w-full drop-shadow-[0_20px_50px_rgba(0,0,0,0.25)]"
+              loading="eager"
+            />
+          </div>
+        </div>
+
+      <div
+        class="mt-12 grid grid-cols-2 gap-3 text-sm text-gray-700 md:grid-cols-3"
+      >
+        <div class="rounded-2xl border border-black/10 bg-white/70 p-4">
+          <div class="text-xs text-gray-500">Fokus</div>
+          <div class="mt-1 font-semibold">Lokalna prodaja</div>
+        </div>
+        <div class="rounded-2xl border border-black/10 bg-white/70 p-4">
+          <div class="text-xs text-gray-500">Model</div>
+          <div class="mt-1 font-semibold">Direktna isporuka</div>
+        </div>
+        <div class="rounded-2xl border border-black/10 bg-white/70 p-4">
+          <div class="text-xs text-gray-500">Kontrola</div>
+          <div class="mt-1 font-semibold">Jedan sustav</div>
+        </div>
+      </div>-->
+    </section>
+  </main>
+
+  <!-- logo strip -->
+  <div
+    class="mt-14 rounded-3xl border border-black/10 bg-white/60 px-6 py-6 backdrop-blur"
+  >
+    <div
+      class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+    >
+      <div>
+        <div class="text-sm font-semibold text-gray-900">
+          Tehnologija & infrastruktura
+        </div>
+        <div class="mt-1 text-sm text-gray-600">
+          Pouzdana osnova za rast i stabilan rad.
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-8 gap-y-4">
+        {
+          techLogos.map((logo) => (
+            <Image
+              src={logo.src}
+              alt={logo.alt}
+              class="h-7 w-auto opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0"
+            />
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<!-- STO JE -->
+<section id="sto-je" class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+  <div class="grid items-center gap-12 lg:grid-cols-2">
+    <div>
+      <h2
+        class="text-3xl font-extrabold tracking-tight text-gray-900 md:text-4xl"
+      >
+        Jedan sustav. Više OPG-ova. Potpuna kontrola.
+      </h2>
+
+      <p class="mt-5 max-w-xl text-gray-700">
+        OPG Direkt je centralizirani sustav za naručivanje, logistiku i direktnu
+        dostavu lokalnih proizvoda – od prvog klika do isporuke na vrata.
+      </p>
+
+      <div class="mt-8 space-y-4">
+        <div class="flex gap-3">
+          <span
+            class="mt-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-700"
+            >✓</span
+          >
+          <p class="text-gray-700">
+            <span class="font-semibold text-gray-900">Jedna platforma</span> za prodaju,
+            upravljanje i dostavu.
+          </p>
+        </div>
+        <div class="flex gap-3">
+          <span
+            class="mt-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-700"
+            >✓</span
+          >
+          <p class="text-gray-700">
+            <span class="font-semibold text-gray-900">Manje ručnog rada</span> – više
+            vremena za proizvodnju i kupce.
+          </p>
+        </div>
+        <div class="flex gap-3">
+          <span
+            class="mt-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-700"
+            >✓</span
+          >
+          <p class="text-gray-700">
+            <span class="font-semibold text-gray-900">Transparentan proces</span
+            > i jasna komunikacija za sve sudionike.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div
+        class="absolute -inset-6 rounded-[32px] bg-gradient-to-br from-emerald-200/30 via-white to-sky-200/20 blur-2xl"
+      >
+      </div>
+      <div
+        class="relative overflow-hidden rounded-3xl border border-black/10 bg-white/70 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.10)] backdrop-blur"
+      >
+        <div class="text-sm font-semibold text-gray-900">
+          Kako to izgleda u praksi
+        </div>
+        <div class="mt-1 text-sm text-gray-600">
+          Struktura sustava i tok narudžbe.
+        </div>
+
+        <div
+          class="mt-6 overflow-hidden rounded-2xl border border-black/10 bg-white"
+        >
+          <img
+            src={systemSchema}
+            alt="OPG Direkt system schema"
+            class="w-full object-contain"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KAKO RADI (4 steps) -->
+<section id="kako-radi" class="bg-white">
+  <div class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+    <div class="max-w-2xl">
+      <h2
+        class="text-3xl font-extrabold tracking-tight text-gray-900 md:text-4xl"
+      >
+        Kako funkcionira OPG Direkt
+      </h2>
+      <p class="mt-4 text-gray-700">
+        Jednostavan proces – ali dovoljno moćan da pokrije više OPG-ova, više
+        kupaca i realnu logistiku.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:mt-14 md:grid-cols-2">
+      {
+        steps.map((s) => (
+          <div class="group rounded-3xl border border-black/10 bg-white/70 p-6 shadow-[0_16px_50px_rgba(0,0,0,0.08)] backdrop-blur transition hover:-translate-y-0.5">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15">
+                  <img src={s.icon} alt="" class="h-7 w-7" loading="lazy" />
+                </div>
+                <div>
+                  <div class="text-xs font-semibold text-gray-500">
+                    Korak {s.n}
+                  </div>
+                  <div class="text-lg font-bold text-gray-900">{s.title}</div>
+                </div>
+              </div>
+
+              <span class="rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-semibold text-gray-700">
+                {s.n}
+              </span>
+            </div>
+
+            <p class="mt-4 text-gray-700">{s.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div
+      class="mt-12 rounded-3xl border border-black/10 bg-gradient-to-br from-white via-white to-emerald-50 p-8"
+    >
+      <div class="grid gap-6 lg:grid-cols-2 lg:items-center">
+        <div>
+          <div class="text-sm font-semibold text-gray-900">Bonus</div>
+          <h3 class="mt-2 text-2xl font-extrabold tracking-tight text-gray-900">
+            Stabilno iskustvo i na terenu
+          </h3>
+          <p class="mt-3 text-gray-700">
+            Sustav je napravljen za stvarne uvjete: više adresa, više dostava,
+            više korisnika – bez zastoja i ručnih improvizacija.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div
+            class="overflow-hidden rounded-2xl border border-black/10 bg-white"
+          >
+            <img
+              src={mobCore1}
+              alt="Mobile core screen 1"
+              class="w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+          <div
+            class="overflow-hidden rounded-2xl border border-black/10 bg-white"
+          >
+            <img
+              src={mobCore2}
+              alt="Mobile core screen 2"
+              class="w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREDNOSTI (feature grid) -->
+<section id="prednosti" class="bg-white">
+  <div class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+    <div class="max-w-2xl">
+      <h2
+        class="text-3xl font-extrabold tracking-tight text-gray-900 md:text-4xl"
+      >
+        Zašto OPG Direkt
+      </h2>
+      <p class="mt-4 text-gray-700">
+        Sve što trebaš za modernu lokalnu prodaju – ujedinjeno, organizirano i
+        spremno za rast.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
+      {
+        features.map((f) => (
+          <div class="rounded-3xl border border-black/10 bg-white/70 p-6 shadow-[0_16px_50px_rgba(0,0,0,0.08)] backdrop-blur">
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/15">
+              <img src={f.icon} alt="" class="h-7 w-7" loading="lazy" />
+            </div>
+            <div class="mt-5 text-lg font-bold text-gray-900">{f.title}</div>
+            <p class="mt-2 text-gray-700">{f.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ZA KOGA (3 cards) -->
+<section id="za-koga" class="bg-white">
+  <div class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+    <div class="max-w-2xl">
+      <h2
+        class="text-3xl font-extrabold tracking-tight text-gray-900 md:text-4xl"
+      >
+        Rješenje za sve sudionike
+      </h2>
+      <p class="mt-4 text-gray-700">
+        OPG Direkt pokriva cijeli lanac: OPG → kupac → dostava. Svaki ima svoj
+        jednostavan dio sučelja i jasne informacije.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:mt-14 lg:grid-cols-3">
+      <!-- OPG -->
+      <div
+        class="rounded-3xl border border-black/10 bg-white/70 p-6 shadow-[0_16px_50px_rgba(0,0,0,0.08)] backdrop-blur"
+      >
+        <div class="text-sm font-semibold text-emerald-700">Za OPG-ove</div>
+        <div class="mt-2 text-xl font-extrabold text-gray-900">
+          Prodaja i kontrola ponude
+        </div>
+        <p class="mt-3 text-gray-700">
+          Jednostavno upravljanje proizvodima, narudžbama i statusima – bez
+          ručnog prepisivanja.
+        </p>
+        <div
+          class="mt-6 overflow-hidden rounded-2xl border border-black/10 bg-white"
+        >
+          <img
+            src={app2}
+            alt="OPG app view"
+            class="w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <!-- Kupci -->
+      <div
+        class="rounded-3xl border border-black/10 bg-white/70 p-6 shadow-[0_16px_50px_rgba(0,0,0,0.08)] backdrop-blur"
+      >
+        <div class="text-sm font-semibold text-emerald-700">Za kupce</div>
+        <div class="mt-2 text-xl font-extrabold text-gray-900">
+          Kupnja u par klikova
+        </div>
+        <p class="mt-3 text-gray-700">
+          Pregled ponude, naručivanje i praćenje isporuke – sve jasno i bez
+          kompliciranja.
+        </p>
+        <div
+          class="mt-6 overflow-hidden rounded-2xl border border-black/10 bg-white"
+        >
+          <img
+            src={buyerApp}
+            alt="Buyer app view"
+            class="w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <!-- Logistika -->
+      <div
+        class="rounded-3xl border border-black/10 bg-white/70 p-6 shadow-[0_16px_50px_rgba(0,0,0,0.08)] backdrop-blur"
+      >
+        <div class="text-sm font-semibold text-emerald-700">Za logistiku</div>
+        <div class="mt-2 text-xl font-extrabold text-gray-900">
+          Planiranje ruta i isporuka
+        </div>
+        <p class="mt-3 text-gray-700">
+          Optimizacija isporuke i jasne rute smanjuju troškove i ubrzavaju
+          dostavu.
+        </p>
+        <div
+          class="mt-6 overflow-hidden rounded-2xl border border-black/10 bg-white"
+        >
+          <img
+            src={routeApp}
+            alt="Route app view"
+            class="w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APP (carousel + badges) -->
+<section id="app" class="bg-white">
+  <div class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+    <div class="grid items-center gap-12 lg:grid-cols-2">
+      <div>
+        <h2
+          class="text-3xl font-extrabold tracking-tight text-gray-900 md:text-4xl"
+        >
+          Sve na dlanu
+        </h2>
+        <p class="mt-4 text-gray-700">
+          Mobilna aplikacija pokriva ključne korake: pregled, narudžba, statusi
+          i isporuka – bez nepotrebnih poziva i ručnih dogovora.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="#" class="inline-flex">
+            <img
+              src={appStoreBadge}
+              alt="Download on the App Store"
+              class="h-12 w-auto"
+              loading="lazy"
+            />
+          </a>
+          <a href="#" class="inline-flex">
+            <img
+              src={googlePlayBadge}
+              alt="Get it on Google Play"
+              class="h-12 w-auto"
+              loading="lazy"
+            />
+          </a>
+        </div>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-2xl border border-black/10 bg-white/70 p-4">
+            <div class="text-sm font-bold text-gray-900">Brže narudžbe</div>
+            <div class="mt-1 text-sm text-gray-700">
+              Manje frikcije = više realiziranih kupnji.
+            </div>
+          </div>
+          <div class="rounded-2xl border border-black/10 bg-white/70 p-4">
+            <div class="text-sm font-bold text-gray-900">Jasni statusi</div>
+            <div class="mt-1 text-sm text-gray-700">
+              Svi sudionici znaju što je sljedeće.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div
+          class="absolute -inset-8 rounded-[40px] bg-gradient-to-br from-emerald-200/30 via-white to-sky-200/20 blur-2xl"
+        >
+        </div>
+
+        <div
+          class="relative rounded-3xl border border-black/10 bg-white/70 p-6 shadow-[0_20px_60px_rgba(0,0,0,0.10)] backdrop-blur"
+        >
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-sm font-semibold text-gray-900">
+                Pregled sučelja
+              </div>
+              <div class="mt-1 text-sm text-gray-600">
+                Swipe kroz ekran(e) aplikacije.
+              </div>
+            </div>
+            <div class="text-xs font-semibold text-gray-500">4 screens</div>
+          </div>
+
+          <!-- simple horizontal "carousel" (scroll-snap) -->
+          <div class="mt-6 overflow-hidden">
+            <div class="opg-snap flex gap-4 overflow-x-auto pb-2">
+              {
+                appShots.map((s) => (
+                  <div class="min-w-[220px] snap-center overflow-hidden rounded-2xl border border-black/10 bg-white sm:min-w-[240px]">
+                    <img
+                      src={s.src}
+                      alt={s.alt}
+                      class="h-[420px] w-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="mt-4 text-xs text-gray-500">
+            Tip: na desktopu scrollaj horizontalno (shift + wheel), na mobu
+            swipe.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKT (final CTA) -->
+<section id="kontakt" class="bg-white">
+  <div class="mx-auto max-w-6xl px-6 py-16 md:py-24">
+    <div
+      class="relative overflow-hidden rounded-[40px] border border-black/10 bg-gradient-to-br from-white via-white to-emerald-50 p-10 md:p-14"
+    >
+      <div
+        class="pointer-events-none absolute -right-20 -top-20 h-[320px] w-[320px] rounded-full bg-emerald-300/25 blur-3xl"
+      >
+      </div>
+      <div
+        class="pointer-events-none absolute -bottom-28 -left-20 h-[320px] w-[320px] rounded-full bg-sky-300/20 blur-3xl"
+      >
+      </div>
+
+      <div class="relative grid gap-10 lg:grid-cols-2 lg:items-center">
+        <div>
+          <h2
+            class="text-3xl font-extrabold tracking-tight text-gray-900 md:text-4xl"
+          >
+            Spremni za digitalizaciju lokalne prodaje?
+          </h2>
+          <p class="mt-4 text-gray-700">
+            Javite se za kratku prezentaciju. Pokazat ćemo kako OPG Direkt
+            uklapa prodaju, narudžbe i dostavu u jedan jasan proces.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+              class="inline-flex items-center justify-center rounded-full bg-black px-7 py-3 text-sm font-semibold text-white hover:opacity-90"
+              href="/#prezentacija"
+            >
+              Zatraži prezentaciju
+            </a>
+            <a
+              class="inline-flex items-center justify-center rounded-full border border-black/10 bg-white px-7 py-3 text-sm font-semibold text-black hover:bg-black/5"
+              href="#app"
+            >
+              Pogledaj aplikaciju
+            </a>
+          </div>
+        </div>
+
+        <div
+          class="rounded-3xl border border-black/10 bg-white/70 p-6 backdrop-blur"
+        >
+          <div class="text-sm font-semibold text-gray-900">Brzi kontakt</div>
+          <div class="mt-1 text-sm text-gray-600">
+            Pošalji upit i javimo se.
+          </div>
+
+          <!-- Simple form placeholder (bez backend logike) -->
+          <form class="mt-6 space-y-4">
+            <input
+              class="w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm outline-none focus:border-black/30"
+              type="text"
+              name="name"
+              placeholder="Ime i prezime"
+            />
+            <input
+              class="w-full rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm outline-none focus:border-black/30"
+              type="email"
+              name="email"
+              placeholder="E-mail"
+            />
+            <textarea
+              class="h-28 w-full resize-none rounded-2xl border border-black/10 bg-white px-4 py-3 text-sm outline-none focus:border-black/30"
+              name="message"
+              placeholder="Poruka"></textarea>
+
+            <button
+              class="inline-flex w-full items-center justify-center rounded-full bg-black px-6 py-3 text-sm font-semibold text-white hover:opacity-90"
+              type="button"
+            >
+              Pošalji upit
+            </button>
+
+            <div class="text-xs text-gray-500">
+              * Ovo je UI placeholder. Spojit ćemo na mail / form handler kad
+              kažeš koji želiš (npr. Netlify forms, custom API, Formspree).
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

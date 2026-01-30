@@ -1,0 +1,117 @@
+---
+import Image from "astro/components/Image.astro";
+
+// Icons for benefits
+import centralisedIcon from "../../assets/icons/centralised_orders_192x192.png";
+import logisticsIcon from "../../assets/icons/smart_delivery_192x192.png";
+import notificationsIcon from "../../assets/icons/notification_192x192.png";
+import analyticsIcon from "../../assets/icons/analytics_192x192.png";
+import scalabilityIcon from "../../assets/icons/scalability_192x192.png";
+import routesIcon from "../../assets/icons/routes_192x192.png";
+
+// Brand accent
+const ACCENT = "#7bc846";
+
+const benefits = [
+  {
+    icon: centralisedIcon,
+    title: "Centralizirane narudžbe",
+    description: "Svi proizvodi i OPG-ovi u jednom sustavu s jednostavnim upravljanjem i pregledom."
+  },
+  {
+    icon: logisticsIcon,
+    title: "Pametna logistika",
+    description: "Upravljanje dostavnim zonama, vozilima i terminima s automatskom optimizacijom ruta."
+  },
+  {
+    icon: notificationsIcon,
+    title: "Automatske obavijesti",
+    description: "Kupci i OPG-ovi uvijek imaju točne informacije o statusu narudžbi i dostavi."
+  },
+  {
+    icon: analyticsIcon,
+    title: "Analitika i izvještaji",
+    description: "Potpuni uvid u prodaju, narudžbe i korisnike s detaljnim izvještajima."
+  },
+  {
+    icon: scalabilityIcon,
+    title: "Skalabilno rješenje",
+    description: "Idealno za općine, gradove, zadruge i projekte svih veličina."
+  },
+  {
+    icon: routesIcon,
+    title: "Optimizirane rute",
+    description: "Efikasno planiranje dostava s minimalnim troškovima i vremenom."
+  }
+];
+---
+
+<section class="py-20 lg:py-32 bg-gray-50">
+  <div class="container">
+    <div class="mx-auto max-w-4xl text-center mb-16">
+      <h2 class="text-3xl font-bold text-gray-900 md:text-4xl lg:text-5xl mb-6">
+        Zašto OPG Direkt
+      </h2>
+      <p class="text-lg text-gray-600 md:text-xl">
+        Ključne prednosti koje transformiraju lokalnu prodaju
+      </p>
+    </div>
+
+    <!-- Benefits grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      {benefits.map((benefit, index) => (
+        <div class="group bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
+          <!-- Icon -->
+          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+            <Image src={benefit.icon} alt={benefit.title} class="w-10 h-10" />
+          </div>
+          
+          <!-- Content -->
+          <h3 class="text-xl font-semibold text-gray-900 mb-4 group-hover:text-green-700 transition-colors">
+            {benefit.title}
+          </h3>
+          <p class="text-gray-600 leading-relaxed">
+            {benefit.description}
+          </p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="mt-16 text-center">
+      <div class="inline-flex items-center gap-3 px-6 py-3 bg-green-50 rounded-full border border-green-200">
+        <div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+        <span class="text-sm font-medium text-green-800">
+          Sve funkcionalnosti integrirane u jednu platformu
+        </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  
+  @media (min-width: 640px) {
+    .container {
+      padding: 0 32px;
+    }
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+  
+  .animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+</style>

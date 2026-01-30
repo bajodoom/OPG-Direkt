@@ -1,0 +1,76 @@
+/* ===== Component Styles ===== */
+
+/* ===== Button Components ===== */
+.opg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 999px;
+  padding: 0.9rem 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  will-change: transform;
+  position: relative;
+  overflow: hidden;
+}
+
+.opg-btn:active {
+  transform: translateY(1px);
+}
+
+.opg-btn-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--opg-accent) 85%, white), var(--opg-accent));
+  color: white;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.10);
+}
+
+.opg-btn-primary:hover {
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.14);
+  transform: translateY(-2px);
+}
+
+.opg-btn-outline {
+  background: transparent;
+  color: rgb(31 41 55);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.opg-btn-outline:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.opg-btn-inner {
+  position: relative;
+  z-index: 1;
+  transition: transform 0.2s ease;
+}
+
+.opg-btn:hover .opg-btn-inner {
+  transform: translateY(-1px);
+}
+
+/* ===== Pill Components ===== */
+.opg-pill {
+  position: relative;
+}
+
+.opg-pill::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: conic-gradient(from 180deg, rgba(255, 255, 255, 1), var(--opg-accent), rgba(255, 255, 255, 1));
+  animation: opg-spin 10s linear infinite;
+  border-radius: 999px;
+  z-index: -1;
+  opacity: 1;
+}
+
+/* ===== Typography Components ===== */
+.opg-italic {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  font-style: italic;
+  font-weight: 500;
+}

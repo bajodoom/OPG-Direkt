@@ -1,0 +1,71 @@
+/* ===== Animation Keyframes ===== */
+
+/* ===== Spinning Animations ===== */
+@keyframes opg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== Marquee Animations ===== */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes opg-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===== Fade Animations ===== */
+@keyframes fade-up-sm {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===== AOS Reveal Animations ===== */
+@keyframes reveal-anim-down {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+[data-aos="reveal-anim-down"] {
+  opacity: 0;
+  transform: translateY(-30px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+[data-aos="reveal-anim-down"].aos-animate {
+  opacity: 1;
+  transform: translateY(0);
+}

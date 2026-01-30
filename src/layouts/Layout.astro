@@ -1,23 +1,63 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import "../styles/global.css";
+---
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <title>OPG Direkt</title>
+
+    <!-- Google Font Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- D3.js for interactive diagrams -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  </head>
+  <body class="min-h-screen bg-white text-gray-900 antialiased">
+    <slot />
+
+    <!-- AOS JavaScript -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- D3.js backup loading -->
+    <script>
+      // Check if D3.js is loaded, if not load it
+      if (typeof (window as any).d3 === "undefined") {
+        console.log("D3.js not found in head, loading from body...");
+        const script = document.createElement("script");
+        script.src = "https://d3js.org/d3.v7.min.js";
+        script.onload = function () {
+          console.log("D3.js loaded successfully from body");
+        };
+        script.onerror = function () {
+          console.error("Failed to load D3.js from body");
+        };
+        document.head.appendChild(script);
+      } else {
+        console.log("D3.js already loaded from head");
+      }
+    </script>
+    <script is:inline>
+      AOS.init({
+        duration: 900,
+        once: true,
+        offset: 0,
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,120 @@
+---
+// Brand accent
+const ACCENT = "#7bc846";
+
+const audiences = [
+  {
+    title: "OPG-ovi",
+    subtitle: "Prodaja bez komplicirane logistike",
+    description: "Digitalizirajte vašu prodaju, upravljajte narudžbama i proizvodima s jednostavnim sučeljem prilagođenim poljoprivrednicima.",
+    features: [
+      "Jednostavno upravljanje proizvodima",
+      "Automatske obavijesti o narudžbama", 
+      "Kontrola cijena i dostupnosti",
+      "Pregled prodaje i zarade"
+    ],
+    icon: "🌾"
+  },
+  {
+    title: "Kupci", 
+    subtitle: "Lokalno, transparentno, jednostavno",
+    description: "Otkrijte i naručite najbolje lokalne proizvode direktno od OPG-ova s brzom i pouzdanom dostavom.",
+    features: [
+      "Pregledna ponuda proizvoda",
+      "Jednostavna narudžba",
+      "Praćenje dostave u realnom vremenu",
+      "Sigurno plaćanje"
+    ],
+    icon: "🛒"
+  },
+  {
+    title: "Organizatori / Jedinice",
+    subtitle: "Kontrola, transparentnost i održivost",
+    description: "Upravljajte cijelim lokalnim ekosustavom s potpunim pregledom, analitikom i kontrolom svih procesa.",
+    features: [
+      "Potpuni pregled svih sudionika",
+      "Detaljna analitika i izvještaji",
+      "Upravljanje zonama dostave",
+      "Skalabilnost za rast projekta"
+    ],
+    icon: "🏢"
+  }
+];
+---
+
+<section class="py-20 lg:py-32 bg-white">
+  <div class="container">
+    <div class="mx-auto max-w-4xl text-center mb-16">
+      <h2 class="text-3xl font-bold text-gray-900 md:text-4xl lg:text-5xl mb-6">
+        Rješenje za sve sudionike
+      </h2>
+      <p class="text-lg text-gray-600 md:text-xl">
+        OPG Direkt povezuje sve u jedan efikasan sustav
+      </p>
+    </div>
+
+    <!-- Audience cards -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+      {audiences.map((audience, index) => (
+        <div class="group relative">
+          <!-- Card background with gradient -->
+          <div class="absolute inset-0 bg-gradient-to-br from-green-50 via-white to-blue-50 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          
+          <!-- Card content -->
+          <div class="relative bg-white rounded-3xl p-8 shadow-lg border border-gray-100 hover:shadow-xl transition-all duration-300">
+            <!-- Icon and title -->
+            <div class="text-center mb-6">
+              <div class="text-5xl mb-4">{audience.icon}</div>
+              <h3 class="text-2xl font-bold text-gray-900 mb-2">{audience.title}</h3>
+              <p class="text-lg font-medium text-green-600">{audience.subtitle}</p>
+            </div>
+            
+            <!-- Description -->
+            <p class="text-gray-600 leading-relaxed mb-6 text-center">
+              {audience.description}
+            </p>
+            
+            <!-- Features list -->
+            <div class="space-y-3">
+              {audience.features.map((feature) => (
+                <div class="flex items-center gap-3">
+                  <div class="w-2 h-2 rounded-full bg-green-500 flex-shrink-0"></div>
+                  <span class="text-sm text-gray-700">{feature}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom integration visual -->
+    <div class="mt-16 text-center">
+      <div class="inline-flex items-center gap-4 px-8 py-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-full border border-green-200">
+        <div class="flex -space-x-2">
+          <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white text-sm font-bold">O</div>
+          <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-sm font-bold">K</div>
+          <div class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center text-white text-sm font-bold">J</div>
+        </div>
+        <div class="text-left">
+          <div class="text-sm font-semibold text-gray-900">Svi povezani u jednom sustavu</div>
+          <div class="text-xs text-gray-600">OPG-ovi • Kupci • Jedinice</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  
+  @media (min-width: 640px) {
+    .container {
+      padding: 0 32px;
+    }
+  }
+</style>

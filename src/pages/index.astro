@@ -1,11 +1,160 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import { Image } from "astro:assets";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+/* HERO */
+import Hero from "../components/sections/Hero.astro";
+
+/* NEW SECTIONS */
+import WhatIsOPG from "../components/sections/WhatIsOPG.astro";
+import HowItWorks from "../components/sections/HowItWorks.astro";
+import KeyBenefits from "../components/sections/KeyBenefits.astro";
+import TargetAudience from "../components/sections/TargetAudience.astro";
+import MobileApp from "../components/sections/MobileApp.astro";
+import Trust from "../components/sections/Trust.astro";
+import FinalCTA from "../components/sections/FinalCTA.astro";
+
+/* ICONS (svg) */
+import analyticsIcon from "../assets/icons/analytics_192x192.svg";
+import routesIcon from "../assets/icons/routes_192x192.svg";
+import scalabilityIcon from "../assets/icons/scalability_192x192.svg";
+import smartDeliveryIcon from "../assets/icons/smart_delivery_192x192.svg";
+import centralisedOrdersIcon from "../assets/icons/centralised_orders_192x192.svg";
+import notificationIcon from "../assets/icons/notification_192x192.svg";
+
+/* LOGOS */
+import ionicLogo from "../assets/logos/ionic.png";
+import angularLogo from "../assets/logos/angular.png";
+import dockerLogo from "../assets/logos/docker.png";
+import goLogo from "../assets/logos/go.png";
+import javaLogo from "../assets/logos/java.png";
+import postgresLogo from "../assets/logos/postgresql.png";
+import redisLogo from "../assets/logos/redis.png";
+import traefikLogo from "../assets/logos/traefik.png";
+
+import appStoreBadge from "../assets/logos/iOS-store.png";
+import googlePlayBadge from "../assets/logos/google-play-badge.png";
+
+/* SECTION IMAGES */
+import app1 from "../assets/sections/app_1.webp";
+import app2 from "../assets/sections/app_2.webp";
+import app3 from "../assets/sections/app_3.webp";
+import app4 from "../assets/sections/app_4.webp";
+
+import buyerApp from "../assets/sections/buyer-app-s1.png";
+
+import mobCore1 from "../assets/sections/mob-core-screen_1-1536x1370.webp";
+import mobCore2 from "../assets/sections/mob-core-screen_2-1536x1370.webp";
+
+import routeApp from "../assets/sections/route-app_7.webp";
+import systemSchema from "../assets/sections/system_shema.webp";
+
+/* Simple arrays */
+const steps = [
+  {
+    n: "01",
+    title: "OPG postavi ponudu",
+    desc: "Unos proizvoda, cijena i dostupnosti – sve na jednom mjestu.",
+    icon: analyticsIcon,
+  },
+  {
+    n: "02",
+    title: "Kupac naruči u par klikova",
+    desc: "Jednostavno iskustvo kupnje bez posrednika i bez nepotrebnih koraka.",
+    icon: centralisedOrdersIcon,
+  },
+  {
+    n: "03",
+    title: "Pametna logistika i rute",
+    desc: "Automatska organizacija dostave i optimizacija ruta za isporuke.",
+    icon: routesIcon,
+  },
+  {
+    n: "04",
+    title: "Isporuka + obavijesti",
+    desc: "Status narudžbe i notifikacije u realnom vremenu za sve sudionike.",
+    icon: notificationIcon,
+  },
+];
+
+const features = [
+  {
+    title: "Centralizirane narudžbe",
+    desc: "Jedan pregled svih narudžbi, statusa i povijesti – bez tablica i kaosa.",
+    icon: centralisedOrdersIcon,
+  },
+  {
+    title: "Pametna dostava",
+    desc: "Sustav pomaže u planiranju isporuke i smanjuje prazne kilometre.",
+    icon: smartDeliveryIcon,
+  },
+  {
+    title: "Optimizacija ruta",
+    desc: "Bolje rute znače bržu isporuku i niže troškove.",
+    icon: routesIcon,
+  },
+  {
+    title: "Skalabilnost",
+    desc: "Dodaj OPG-ove, kupce i lokacije bez promjene procesa.",
+    icon: scalabilityIcon,
+  },
+  {
+    title: "Uvid i analitika",
+    desc: "Praćenje prodaje i učinka uz jasne metrike i izvještaje.",
+    icon: analyticsIcon,
+  },
+  {
+    title: "Notifikacije",
+    desc: "Kupac, OPG i logistika uvijek znaju što se događa – bez poziva i poruka.",
+    icon: notificationIcon,
+  },
+];
+
+const techLogos = [
+  { src: ionicLogo, alt: "Ionic" },
+  { src: angularLogo, alt: "Angular" },
+  { src: dockerLogo, alt: "Docker" },
+  { src: goLogo, alt: "Go" },
+  { src: javaLogo, alt: "Java" },
+  { src: postgresLogo, alt: "PostgreSQL" },
+  { src: redisLogo, alt: "Redis" },
+  { src: traefikLogo, alt: "Traefik" },
+];
+
+const appShots = [
+  { src: app1, alt: "App screen 1" },
+  { src: app2, alt: "App screen 2" },
+  { src: app3, alt: "App screen 3" },
+  { src: app4, alt: "App screen 4" },
+];
 ---
 
 <Layout>
-	<Welcome />
-</Layout>
+  <main>
+    <Nav />
+
+    <!-- HERO (soft background + video + device) -->
+    <Hero />
+
+    <!-- NEW SECTIONS -->
+    <WhatIsOPG />
+    <HowItWorks />
+    <KeyBenefits />
+    <TargetAudience />
+    <MobileApp />
+    <Trust />
+    <FinalCTA />
+
+    <style>
+      /* horizontal snap for app screens */
+      .opg-snap {
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .opg-snap > * {
+        scroll-snap-align: center;
+      }
+    </style>
+  </main></Layout
+>

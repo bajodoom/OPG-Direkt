@@ -1,0 +1,212 @@
+hero element
+
+---
+import { Image } from "astro:assets";
+
+/* HERO center image */
+import mobilePrev from "../../assets/sections/mobile_prev.png";
+/* TECH LOGOS (PNG) */
+import ionicLogo from "../../assets/logos/ionic.png";
+import angularLogo from "../../assets/logos/angular.png";
+import dockerLogo from "../../assets/logos/docker.png";
+import goLogo from "../../assets/logos/go.png";
+import javaLogo from "../../assets/logos/java.png";
+import postgresLogo from "../../assets/logos/postgresql.png";
+import redisLogo from "../../assets/logos/redis.png";
+import traefikLogo from "../../assets/logos/treafik.png";
+
+const techLogos = [
+  { src: ionicLogo, alt: "Ionic" },
+  { src: angularLogo, alt: "Angular" },
+  { src: dockerLogo, alt: "Docker" },
+  { src: goLogo, alt: "Go" },
+  { src: javaLogo, alt: "Java" },
+  { src: postgresLogo, alt: "PostgreSQL" },
+  { src: redisLogo, alt: "Redis" },
+  { src: traefikLogo, alt: "Traefik" },
+];
+---
+
+<section class="relative overflow-hidden">
+  <!-- soft background blobs  -->
+  <div class="pointer-events-none absolute inset-0 -z-10">
+    <div
+      class="absolute -top-48 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-purple-400/20 blur-3xl"
+    >
+    </div>
+    <div
+      class="absolute -bottom-52 left-10 h-[420px] w-[420px] rounded-full bg-pink-400/20 blur-3xl"
+    >
+    </div>
+    <div
+      class="absolute top-24 right-[-140px] hidden h-[520px] w-[520px] rounded-full bg-indigo-400/10 blur-3xl md:block"
+    >
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-6xl px-6 pt-16 pb-10 md:pt-24">
+    <!-- TOP: rating pill -->
+    <div class="text-center">
+      <div
+        class="opg-spin-pill group relative mx-auto mb-6 w-fit rounded-full p-px"
+      >
+        <div
+          class="flex items-center gap-3 rounded-full bg-white px-4 py-2 shadow-sm ring-1 ring-black/10"
+        >
+          <!-- “avatars”  -->
+          <div class="flex items-center -space-x-3">
+            <div
+              class="h-9 w-9 rounded-full border-[3px] border-white bg-gradient-to-br from-emerald-400 to-lime-300"
+            >
+            </div>
+            <div
+              class="h-9 w-9 rounded-full border-[3px] border-white bg-gradient-to-br from-violet-400 to-fuchsia-300"
+            >
+            </div>
+            <div
+              class="h-9 w-9 rounded-full border-[3px] border-white bg-gradient-to-br from-sky-400 to-blue-300"
+            >
+            </div>
+          </div>
+
+          <div class="flex items-center text-sm text-gray-700 md:text-base">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              class="mr-2.5 h-5 w-5 fill-yellow-400 text-yellow-400"
+            >
+              <path
+                d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"
+              ></path>
+            </svg>
+            Ocjena 4.8 od 12.5K korisnika
+          </div>
+        </div>
+        <a
+          class="absolute inset-0"
+          href="/#kontakt"
+          aria-label="Ocjene korisnika"></a>
+      </div>
+
+      <!-- TITLE -->
+      <h1
+        class="mx-auto max-w-4xl text-balance text-5xl leading-[1.12] font-normal md:text-6xl lg:text-7xl"
+      >
+        Upravljajte narudžbama,
+        <br />
+        dostavom i prodajom u
+        <strong class="font-semibold">jednom sustavu</strong>
+      </h1>
+
+      <!-- SUBTITLE -->
+      <p class="mx-auto mt-6 max-w-xl text-lg text-gray-700 md:text-xl">
+        Digitalna platforma koja povezuje OPG-ove, kupce i logistiku — od
+        narudžbe do isporuke, bez posrednika i bez kaosa.
+      </p>
+
+      <!-- BUTTONS -->
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a
+          class="inline-flex items-center justify-center rounded-full bg-black px-7 py-3 text-sm font-semibold text-white shadow-sm hover:opacity-90"
+          href="#app"
+        >
+          Preuzmi aplikaciju
+        </a>
+
+        <a
+          class="inline-flex items-center justify-center rounded-full border border-black/10 bg-white px-7 py-3 text-sm font-semibold text-black hover:bg-black/5"
+          href="#kontakt"
+        >
+          Zatraži prezentaciju
+        </a>
+      </div>
+    </div>
+
+    <!-- BELOW: 3 columns layout  -->
+    <div
+      class="mx-auto mt-12 flex w-full max-w-6xl flex-col items-stretch justify-center gap-8 md:mt-20 md:flex-row md:items-start lg:gap-14"
+    >
+      <!-- LEFT CARD -->
+      <div
+        class="w-full rounded-3xl bg-gradient-to-b from-white to-transparent px-6 py-8 text-center ring-1 ring-black/10 md:order-1 md:mt-24 md:w-[34%] md:text-left lg:px-7 lg:py-12"
+      >
+        <div class="text-sm font-semibold text-gray-900">
+          Tehnologija & infrastruktura
+        </div>
+        <p class="mt-1 text-sm text-gray-600">
+          Pouzdana osnova za rast i stabilan rad.
+        </p>
+
+        <div
+          class="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 md:justify-start"
+        >
+          {
+            techLogos.map((l) => (
+              <Image
+                src={l.src}
+                alt={l.alt}
+                class="h-7 w-auto opacity-80 grayscale transition hover:opacity-100 hover:grayscale-0"
+                loading="lazy"
+              />
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- CENTER IMAGE (tvoja slika) -->
+      <div
+        class="relative mx-auto w-full max-w-[360px] overflow-hidden px-2 pt-2 md:order-2 md:-mt-6 md:max-w-[380px] lg:max-w-[420px]"
+      >
+        <div class="relative">
+          <Image
+            src={mobilePrev}
+            alt="OPG Direkt – prikaz aplikacije"
+            class="mx-auto w-full"
+            loading="lazy"
+          />
+
+          <!-- “fade to white” overlay -->
+          <div
+            class="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent from-70% to-white to-95%"
+          >
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT CARD -->
+      <div
+        class="w-full rounded-3xl bg-gradient-to-b from-white to-transparent px-6 py-8 text-center ring-1 ring-black/10 md:order-3 md:mt-10 md:w-[34%] md:text-left lg:px-8 lg:pb-16"
+      >
+        <div class="mb-4 flex justify-center gap-1 md:justify-start">
+          {
+            Array.from({ length: 5 }).map(() => (
+              <span class="inline-flex h-5 w-5 items-center justify-center bg-green-600">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  class="h-3.5 w-3.5 fill-white text-white"
+                >
+                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" />
+                </svg>
+              </span>
+            ))
+          }
+        </div>
+
+        <h2 class="mb-3 text-xl font-medium text-gray-900">
+          Odlična aplikacija!
+        </h2>
+        <p class="text-gray-700">
+          Narudžbe, dostava i komunikacija s kupcima napokon su na jednom mjestu
+          — bez Excel-a i bez poziva.
+        </p>
+
+        <p
+          class="mt-4 border-t border-black/10 pt-4 text-sm font-medium text-gray-900"
+        >
+          OPG korisnik
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,564 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import organized CSS files */
+@import './components.css';
+@import './animations.css';
+@import './sections.css';
+
+/* ===== Global Mobile Overflow Fix ===== */
+@media (max-width: 767px) {
+  html, body {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+  }
+  
+  * {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  
+  /* Fix translate-x-centered class */
+  .translate-x-centered {
+    transform: none !important;
+    left: auto !important;
+    position: relative !important;
+  }
+  
+  /* Fix any absolute positioned elements */
+  .absolute {
+    max-width: 100vw !important;
+  }
+  
+  /* Fix containers */
+  .container {
+    padding: 0 16px !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ===== Smooth Scrolling ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ===== Back to Top Button ===== */
+#back-to-top {
+  transform: translateY(100px) scale(1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#back-to-top.visible {
+  transform: translateY(0) scale(1);
+}
+
+#back-to-top:hover {
+  transform: translateY(-2px) scale(1.05);
+  background-color: #81BC1F;
+  box-shadow: 0 10px 25px rgba(129, 188, 31, 0.3);
+}
+
+#back-to-top:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 5px 15px rgba(129, 188, 31, 0.3);
+}
+
+/* ===== CSS Variables ===== */
+:root {
+  --opg-accent: #7bc846;
+}
+
+/* ===== Utility Classes ===== */
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 44px;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 0 24px;
+  }
+}
+
+.text-20 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.max-w-305 {
+  max-width: 305px;
+}
+
+.rounded-4xl {
+  border-radius: 2rem;
+}
+
+.translate-x-centered {
+  transform: translateX(-50%);
+  left: 50%;
+}
+
+/* ===== Marquee ===== */
+.marquee {
+  overflow: hidden;
+  width: 100%;
+}
+
+.marquee-content {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: marquee var(--marquee-duration, 80s) linear infinite !important;
+}
+
+.marquee-element-width-auto {
+  width: max-content;
+}
+
+/* ===== Sticky header wrapper ===== */
+.opg-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    /* centriraj inner */
+    padding-top: 0;
+    /* početno: uz vrh */
+    transition: padding 220ms ease, transform 220ms ease;
+}
+
+/* Kad je scrolled: 5px od vrha */
+.opg-header.is-scrolled {
+    padding-top: 5px;
+}
+
+/* (Opcionalno) mali hide/reveal kad scroll-down */
+.opg-header.scroll-down {
+    transform: translateY(-6px);
+}
+
+/* ===== Inner widths  =====
+   - TOP: 1320px
+   - SCROLLED: 1228px
+*/
+.opg-header__inner {
+    width: 100%;
+    max-width: 1320px;
+    padding: 0 32px;
+    /* da nije u rub */
+    transition: max-width 220ms ease, padding 220ms ease;
+}
+
+/* SCROLLED shrink */
+.opg-header.is-scrolled .opg-header__inner {
+    max-width: 1228px;
+}
+
+/* Tablet/mobile padding */
+@media (max-width: 1023px) {
+    .opg-header__inner {
+        padding: 0 16px;
+        max-width: 100%;
+    }
+}
+
+/* ===== Nav pill ===== */
+.opg-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    border-radius: 9999px;
+    padding: 10px 12px;
+
+    background: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
+
+    transition:
+        background-color 220ms ease,
+        border-color 220ms ease,
+        box-shadow 220ms ease,
+        padding 220ms ease,
+        transform 220ms ease,
+        backdrop-filter 220ms ease,
+        -webkit-backdrop-filter 220ms ease;
+}
+
+/* Scrolled state = floating glass pill */
+.opg-header.is-scrolled .opg-nav {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    padding: 8px 10px;
+    /* malo se smanji */
+    transform: translateY(0);
+    /* ostavi prirodno; top gap rješava header padding */
+}
+
+/* ===== Font Setup ===== */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+
+.outfit-100 {
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 100;
+  font-style: normal;
+}
+
+.outfit-200 {
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 200;
+  font-style: normal;
+}
+
+.outfit-300 {
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.outfit-400 {
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.outfit-500 {
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.outfit-600 {
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.outfit-700 {
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.outfit-800 {
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-style: normal;
+}
+
+.outfit-900 {
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 900;
+  font-style: normal;
+}
+
+/* Apply Outfit as default font */
+body {
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* ===== Brand ===== */
+.opg-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+    white-space: nowrap;
+}
+
+.opg-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 9999px;
+    background: #000;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.opg-brand__text {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* ===== Desktop links ===== */
+.opg-links {
+    display: none;
+    gap: 18px;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+.opg-link {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.72);
+    text-decoration: none;
+}
+
+.opg-link:hover {
+    color: rgba(0, 0, 0, 0.92);
+}
+
+/* ===== Desktop CTAs ===== */
+.opg-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.opg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 9999px;
+    font-size: 13px;
+    text-decoration: none;
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    transform: scale(1);
+    transition: all 0.2s ease;
+}
+
+.opg-btn--primary {
+    background: #000;
+    color: #fff;
+    border-color: transparent;
+}
+
+.opg-btn--primary:hover {
+    background: #81BC1F;
+    border-color: #81BC1F;
+    transform: scale(1.05);
+}
+
+.opg-btn--ghost {
+    background: #fff;
+    color: #111;
+}
+
+.opg-btn--ghost:hover {
+    background: #81BC1F;
+    color: #fff;
+    border-color: #81BC1F;
+    transform: scale(1.05);
+}
+
+/* ===== Burger (mobile + tablet only) ===== */
+.opg-burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 9999px;
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    background: rgba(255, 255, 255, 0.9);
+    color: #111;
+}
+
+/* DESKTOP: pokaži linkove+CTA, sakrij burger */
+@media (min-width: 1024px) {
+    .opg-links {
+        display: flex;
+    }
+
+    .opg-cta {
+        display: inline-flex;
+    }
+
+    .opg-burger {
+        display: none;
+    }
+}
+
+/* MOBILE/TABLET: sakrij linkove+CTA u headeru (biti će u overlayu) */
+@media (max-width: 1023px) {
+    .opg-links {
+        display: none;
+    }
+
+    .opg-cta {
+        display: none;
+    }
+}
+
+/* ===== Overlay menu (FIXED, ne bježi kod scrolla) ===== */
+.opg-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+}
+
+.opg-menu[aria-hidden="false"] {
+    display: block;
+}
+
+.opg-menu__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.opg-menu__panel {
+    position: absolute;
+    left: 50%;
+    top: 16px;
+    transform: translateX(-50%);
+    width: min(560px, calc(100% - 24px));
+    max-height: calc(100vh - 32px);
+    overflow: auto;
+    background: #fff;
+    border-radius: 28px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.22);
+    padding: 18px;
+}
+
+.opg-menu__panelHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.opg-menu__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 9999px;
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    background: #fff;
+    color: #111;
+}
+
+.opg-menu__list {
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 22px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.opg-menu__link {
+    display: flex;
+    align-items: center;
+    height: 52px;
+    padding: 0 16px;
+    border-radius: 18px;
+    text-decoration: none;
+    color: rgba(0, 0, 0, 0.82);
+    font-size: 18px;
+}
+
+.opg-menu__link:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+.opg-menu__cta {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.opg-menu__btn {
+    height: 56px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 16px;
+    border: 1px solid rgba(0, 0, 0, 0.10);
+    transform: scale(1);
+    transition: all 0.2s ease;
+}
+
+.opg-menu__btn--primary {
+    background: #000;
+    color: #fff;
+    border-color: transparent;
+}
+
+.opg-menu__btn--primary:hover {
+    background: #81BC1F;
+    border-color: #81BC1F;
+    transform: scale(1.05);
+}
+
+.opg-menu__btn--ghost {
+    background: #fff;
+    color: #111;
+}
+
+.opg-menu__btn--ghost:hover {
+    background: #81BC1F;
+    color: #fff;
+    border-color: #81BC1F;
+    transform: scale(1.05);
+}
+
+/* Lock scroll when menu open */
+html.opg-menu-open,
+body.opg-menu-open {
+    overflow: hidden;
+}
+/* spinning gradient border for the pill */
+@keyframes opgSpin {
+    to {
+        transform: translateX(-50%) rotate(360deg);
+    }
+}
+
+.opg-spin-pill {
+    position: relative;
+    overflow: hidden;
+}
+
+.opg-spin-pill::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 60%;
+    height: 24px;
+    transform: translateX(-50%) rotate(0deg);
+    transform-origin: left center;
+    border-radius: 9999px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 1), rgba(0, 0, 0, 0));
+    opacity: 0.9;
+    z-index: -1;
+    animation: opgSpin 10s linear infinite;
+}

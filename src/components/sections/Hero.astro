@@ -1,0 +1,345 @@
+---
+import Image from "astro/components/Image.astro";
+
+// Logos (PNG)
+import ionicLogo from "../../assets/logos/ionic.png";
+import angularLogo from "../../assets/logos/angular.png";
+import dockerLogo from "../../assets/logos/docker.png";
+import goLogo from "../../assets/logos/go.png";
+import javaLogo from "../../assets/logos/java.png";
+import postgresLogo from "../../assets/logos/postgresql.png";
+import redisLogo from "../../assets/logos/redis.png";
+import traefikLogo from "../../assets/logos/traefik.png";
+
+// Central phone preview (provided)
+import mobilePrev from "../../assets/sections/mobile_prev.webp";
+
+// Brand logo
+import logo from "../../assets/brand/logo.png";
+
+// Gradient background elements 
+import bannerGradientGreen from "../../assets/images/bannerGradient.green.svg";
+import bannerGradientBlue from "../../assets/images/bannerGradientTwo.blue.svg";
+
+// Brand accent (from logo)
+const ACCENT = "#7bc846";
+
+const techLogos = [
+  { src: ionicLogo, alt: "Ionic" },
+  { src: angularLogo, alt: "Angular" },
+  { src: dockerLogo, alt: "Docker" },
+  { src: goLogo, alt: "Go" },
+  { src: javaLogo, alt: "Java" },
+  { src: postgresLogo, alt: "PostgreSQL" },
+  { src: redisLogo, alt: "Redis" },
+  { src: traefikLogo, alt: "Traefik" },
+];
+
+// Placeholders you can add later (put these in /public so build won't fail)
+const avatar1 = "/placeholders/avatar-1.png";
+const avatar2 = "/placeholders/avatar-2.png";
+const avatar3 = "/placeholders/avatar-3.png";
+const mobileFrame = "/placeholders/mobile_prev.webp"; // overlay frame 
+const bannerGradient1 = "/placeholders/bannerGradient.svg";
+const bannerGradient2 = "/placeholders/bannerGradientTwo.svg";
+const lineShape = "/placeholders/line.svg";
+---
+
+<section id="hero" class="overflow-hidden" style={`--opg-accent:${ACCENT};`}>
+  <div class="relative container mx-auto" style="max-width: 1320px;">
+    <div>
+      <div class="text-20 space-y-10">
+        <!-- Rating pill -->
+        <!-- --><div
+          class="group relative mx-auto mb-5 max-w-fit overflow-hidden rounded-full border border-black/10 p-px"
+        >
+          <div class="flex flex-wrap items-center justify-center gap-y-2 rounded-full bg-white px-2 py-1">
+            <div class="flex items-center *:not-first:-ms-3">
+              <img src={avatar1} alt="" class="h-9 w-9 rounded-full border-3 border-white object-cover" loading="lazy" />
+              <img src={avatar2} alt="" class="h-9 w-9 rounded-full border-3 border-white object-cover" loading="lazy" />
+              <img src={avatar3} alt="" class="h-9 w-9 rounded-full border-3 border-white object-cover" loading="lazy" />
+            </div>
+
+            <div class="mx-3 flex items-center rounded-full py-px text-sm font-normal text-gray-800 md:text-base">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="me-2.5 h-5 w-5 fill-yellow-400 text-yellow-400"
+                aria-hidden="true"
+              >
+                <path
+                  d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"
+                />
+              </svg>
+              Rated 4.8 by 12.5K Users
+            </div>
+          </div>
+          <a title="Rated 4.8 by 12.5K Users" class="absolute inset-0 size-full" href="/reviews/" />
+        </div>
+
+        <!-- Logo and Title -->
+        <div class="mb-6 flex flex-col items-center gap-6 md:flex-row md:items-center md:justify-center md:gap-10">
+          <!-- Logo -->
+          <div class="flex-shrink-0 md:w-auto">
+            <Image src={logo} alt="OPG Direkt" class="mx-auto h-auto w-full max-w-[200px] md:max-w-xs" width={400} height={120} style="--fit: contain; --pos: center;" loading="lazy" decoding="async" fetchpriority="high" sizes="(min-width: 400px) 400px, 100vw" />
+          </div>
+          
+          <!-- Title -->
+          <div class="text-center md:text-left">
+            <h1 class="text-3xl outfit-700 leading-[1.15] text-gray-900 md:text-4xl lg:text-5xl xl:text-6xl">
+              Digitalna platforma<br />
+              <span class="opg-italic">za lokalnu prodaju</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- Sub -->
+        <div class="mx-auto max-w-xl text-center text-lg/normal text-gray-600">
+          Povezujemo OPG-ove, kupce i logistiku – od narudžbe do isporuke, u jednom sustavu bez posrednika.
+        </div>
+      </div>
+
+      <!-- CTA row -->
+      <div class="mt-11 flex flex-wrap items-center justify-center gap-5">
+        <a class="opg-btn opg-btn-primary" href="https://play.google.com/store/apps/details?id=hr.s2.opgdirektcustomerapp&hl=en" target="_blank">
+          <span class="opg-btn-inner" data-content="PREUZMI APLIKACIJU">PREUZMI APLIKACIJU</span>
+        </a>
+
+        <a class="opg-btn opg-btn-primary" href="https://apps.apple.com/hr/app/opgdirekt/id1484784116" target="_blank">
+          <span class="opg-btn-inner" data-content="APP STORE">APP STORE</span>
+        </a>
+
+        <a class="opg-btn opg-btn-outline" href="/kontakt/">
+          <span class="opg-btn-inner" data-content="ZATRAŽI PREZENTACIJU">ZATRAŽI PREZENTACIJU</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Cards + Phone -->
+    <div class="mx-auto mt-8 flex w-full max-w-[1320px] flex-col items-start justify-center gap-y-8 md:mt-12 md:flex-row md:justify-center md:gap-8 lg:gap-12 xl:gap-16 md:items-start">
+      <!-- Left card -->
+      <div class="flex w-full flex-col items-center justify-between rounded-xl bg-gradient-to-b from-white to-transparent px-4 py-4 text-center mb-8 md:mb-0 md:w-1/2 md:items-start md:text-start lg:w-2/5 lg:max-w-md lg:rounded-4xl lg:px-8 lg:py-12 xl:w-1/3 xl:max-w-lg" data-aos="reveal-anim-down" data-aos-offset="0" data-aos-duration="900">
+        <div class="flex flex-col h-full">
+          <svg width="0" height="0" class="absolute">
+            <defs>
+              <linearGradient id="opg_icon_grad" x1="24" y1="4" x2="24" y2="44.0067" gradientUnits="userSpaceOnUse">
+                <stop stop-color="var(--opg-accent)"></stop>
+                <stop offset=".5" stop-color="white"></stop>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-cap="round" stroke-linejoin="round" class="mb-4 text-5xl [&_path]:stroke-[url(#opg_icon_grad)]">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+
+          <div class="flex-1 flex flex-col justify-center">
+            <h2 class="mb-4 text-xl font-medium text-gray-900 lg:text-2xl">Tehnologije & infrastruktura</h2>
+            <p class="mb-6 text-gray-600 md:mb-8">Naša platforma kombinira najmodernije tehnologije za pouzdanu i brzu komunikaciju između OPG-ova, kupaca i logističkih partnera. Real-time sinkronizacija podataka osigurava da svaka narudžba bude točno praćena od nastanka do dostave.</p>
+
+            <!-- <div class="space-y-4">
+              <div class="flex items-start gap-3">
+                <div class="mt-1 h-2 w-2 rounded-full bg-green-500 flex-shrink-0"></div>
+                <p class="text-sm text-gray-600">Cloud-based infrastruktura s 99.9% uptime</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="mt-1 h-2 w-2 rounded-full bg-green-500 flex-shrink-0"></div>
+                <p class="text-sm text-gray-600">Automatizirana obrada narudžbi u stvarnom vremenu</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="mt-1 h-2 w-2 rounded-full bg-green-500 flex-shrink-0"></div>
+                <p class="text-sm text-gray-600">Sigurnosni protokoli i enkripcija podataka</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="mt-1 h-2 w-2 rounded-full bg-green-500 flex-shrink-0"></div>
+                <p class="text-sm text-gray-600">Mobilna aplikacija za iOS i Android uređaje</p>
+              </div>
+            </div>-->
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div class="relative mx-auto w-full max-w-80 overflow-hidden px-4 pt-4 text-center md:text-start lg:h-[700px] md:max-w-none group" data-aos="reveal-anim-down" data-aos-offset="0" data-aos-duration="900">
+        <Image src={mobilePrev} alt="OPG Direkt – mobile preview" class="mx-auto w-full lg:w-[600px] transition-transform duration-300 ease-in-out group-hover:scale-105" width={600} height={1150} style="--fit: cover; --pos: center;" loading="lazy" decoding="async" fetchpriority="auto" sizes="(min-width: 600px) 600px, 100vw" />
+
+        <!-- Frame overlay -->
+        <Image src={mobileFrame} alt="" class="absolute top-0 left-1/2 w-full -translate-x-1/2 lg:w-[625px] transition-transform duration-300 ease-in-out group-hover:scale-105" width={600} height={1150} style="--fit: cover; --pos: center;" loading="lazy" decoding="async" fetchpriority="auto" sizes="(min-width: 667px) 667px, 100vw" />
+      </div>
+
+      <!-- Right card -->
+      <div class="flex w-full flex-col items-center justify-between rounded-xl bg-gradient-to-b from-white to-transparent px-4 py-6 text-center mb-8 md:mb-0 md:w-1/2 md:items-start md:text-start lg:w-2/5 lg:max-w-md lg:rounded-4xl lg:px-8 lg:pb-12 xl:w-1/3 xl:max-w-lg md:mr-8" data-aos="reveal-anim-down" data-aos-offset="0" data-aos-duration="900">
+        <div class="flex flex-col h-full">
+          <div class="mb-4 flex gap-1">
+            {Array.from({ length: 5 }).map(() => (
+              <div class="flex h-5 w-5 items-center justify-center" style={`background:${ACCENT}`}>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-cap="round" stroke-linejoin="round" class="h-3 w-3 fill-white text-white">
+                  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path>
+                </svg>
+              </div>
+            ))}
+          </div>
+
+          <div class="flex-1 flex flex-col justify-center">
+            <h2 class="mb-4 text-xl font-medium text-gray-900 lg:text-2xl">"Konačno sve pod kontrolom."</h2>
+            <p class="text-gray-600">Uštedjeli smo sate tjedno jer su narudžbe, kupci i dostave u jednom sučelju.</p>
+            <p class="mt-3 border-t border-gray-200 pt-3 text-sm font-medium text-gray-900">OPG Korisnik</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gradient shapes ( CSS based for smooth blurry effect) -->
+    <div class="absolute bottom-0 -z-10 h-128 w-64 rounded-full bg-gradient-to-br from-green-400/30 via-green-500/20 to-transparent opacity-70 blur-3xl md:top-[100px] md:h-225 md:w-96"></div>
+    <div class="absolute -right-37.5 -z-10 hidden h-175 w-80 rounded-full bg-gradient-to-bl from-blue-400/25 via-blue-500/15 to-transparent opacity-60 blur-3xl md:top-[200px] md:block"></div>
+
+    <div class="absolute top-[30%] -left-36 -z-10 h-100 w-64 rounded-full bg-gradient-to-br from-purple-400/15 via-pink-400/10 to-transparent opacity-40 blur-2xl rotate-[-40deg] md:top-[-300px] md:left-[-550px] md:h-300 md:w-96 md:opacity-20"></div>
+    <div class="absolute top-[30%] -right-40 -z-10 h-100 w-64 rounded-full bg-gradient-to-bl from-indigo-400/15 via-cyan-400/10 to-transparent opacity-40 blur-2xl rotate-60 md:-top-36 md:-right-134 md:h-280 md:w-96 md:opacity-20"></div>
+  </div>
+
+  <!-- Trusted marquee  -->
+  <div class="mx-auto max-w-[1320px] pt-8 md:pt-4 relative z-10 md:-mt-40">
+    <div class="container mx-auto" style="max-width: 1320px;">
+      <div class="mx-auto text-center relative z-10">
+        <h2 class="mb-4 text-xl font-medium text-black lg:text-2xl relative z-10">Tehnologije & stack</h2>
+        <p class="mb-6 text-gray-600 md:mb-8 relative z-10">Pouzdan stack i skalabilna infrastruktura za OPG prodaju.</p>
+
+        <div class="relative mt-6 flex items-center overflow-hidden bg-white rounded-lg md:mt-8" style="height: 80px; max-width: 600px; margin: 0 auto;">
+          <div class="absolute left-0 top-0 h-full w-20 bg-gradient-to-r from-white to-transparent z-10"></div>
+          <div class="absolute right-0 top-0 h-full w-20 bg-gradient-to-l from-white to-transparent z-10"></div>
+          
+          <div class="flex animate-scroll" style="width: max-content; will-change: transform;">
+            {techLogos.slice(0, 4).concat(techLogos.slice(0, 4)).map((logo) => (
+              <div class="px-8 flex-shrink-0">
+                <Image src={logo.src} alt={logo.alt} class="h-8 w-auto" width={120} height={32} style="--fit: cover; --pos: center;" loading="lazy" decoding="async" fetchpriority="auto" sizes="(min-width: 120px) 120px, 100vw" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    {`
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+      
+      .animate-scroll {
+        animation: scroll 20s linear infinite;
+        display: flex;
+        width: max-content;
+        will-change: transform;
+        backface-visibility: hidden;
+        perspective: 1000px;
+        transform: translateX(0);
+      }
+      
+      /* Mobile carousel adjustments */
+      @media (max-width: 767px) {
+        .animate-scroll {
+          animation-duration: 15s;
+        }
+      }
+      
+      /* Ensure animation works on all browsers */
+      @-webkit-keyframes scroll {
+        0% {
+          -webkit-transform: translateX(0);
+        }
+        100% {
+          -webkit-transform: translateX(-50%);
+        }
+      }
+      
+      @-moz-keyframes scroll {
+        0% {
+          -moz-transform: translateX(0);
+        }
+        100% {
+          -moz-transform: translateX(-50%);
+        }
+      }
+      
+      .animate-scroll {
+        -webkit-animation: scroll 20s linear infinite;
+        -moz-animation: scroll 20s linear infinite;
+        animation: scroll 20s linear infinite;
+      }
+    }
+  </style>
+
+  <script>
+    // Fallback animation if CSS animation doesn't work
+    document.addEventListener('DOMContentLoaded', function() {
+      const carousel = document.querySelector('.animate-scroll');
+      if (carousel) {
+        let position = 0;
+        const speed = 0.5; // pixels per frame
+        const resetPosition = carousel.scrollWidth / 2; // Reset when halfway
+        
+        function animate() {
+          position -= speed;
+          
+          // Reset position when we've scrolled halfway
+          if (Math.abs(position) >= resetPosition) {
+            position = 0;
+          }
+          
+          carousel.style.transform = `translateX(${position}px)`;
+          requestAnimationFrame(animate);
+        }
+        
+        // Start animation after a short delay
+        setTimeout(() => {
+          animate();
+        }, 100);
+      }
+    });
+  </script>
+
+  <style>
+    {`
+      /* Hero-specific styles that aren't in global CSS */
+      .hero-section {
+        position: relative;
+      }
+      
+      /* Prevent horizontal overflow on mobile */
+      @media (max-width: 767px) {
+        .hero-section {
+          overflow-x: hidden;
+        }
+        
+        .hero-section > div {
+          overflow-x: hidden;
+        }
+        
+        /* Ensure all containers stay within viewport */
+        .hero-section * {
+          max-width: 100%;
+          box-sizing: border-box;
+        }
+        
+        /* Fix any positioning issues */
+        .hero-section .absolute {
+          max-width: 100vw;
+        }
+      }
+    }
+  </style>
+</section>

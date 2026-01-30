@@ -1,0 +1,258 @@
+---
+import Image from "astro/components/Image.astro";
+import horizontalLogo from "../assets/brand/horizontalFullOPGlogo500p.png";
+
+const links = [
+  { href: "#sto-je-opg", label: "Što je" },
+  { href: "#kako-radi", label: "Kako radi" },
+  { href: "#mobilna-aplikacija", label: "Aplikacija" },
+  { href: "#kontakt", label: "Kontakt" },
+];
+---
+
+<header class="opg-header" data-opg-header>
+  <div class="opg-header__inner">
+    <nav class="opg-nav" aria-label="Primary navigation">
+      <a class="opg-brand" href="/">
+        <Image
+          src={horizontalLogo}
+          alt="OPG Direkt"
+          class="h-auto w-full max-w-xs"
+          width={500}
+          height={120}
+          style="--fit: contain; --pos: center;"
+          loading="lazy"
+          decoding="async"
+          fetchpriority="high"
+          sizes="(min-width: 500px) 500px, 100vw"
+        />
+      </a>
+
+      <div class="opg-links" aria-label="Site links">
+        {
+          links.map((l) => (
+            <a class="opg-link" href={l.href}>
+              {l.label}
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="opg-cta">
+        <a class="opg-btn opg-btn--primary" href="#mobilna-aplikacija"
+          >Preuzmi aplikaciju</a
+        >
+        <a class="opg-btn opg-btn--ghost" href="#kontakt"
+          >Zatraži prezentaciju</a
+        >
+      </div>
+
+      <!-- Burger (mobile + tablet only) -->
+      <button
+        class="opg-burger"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="opg-mobile-menu"
+        data-opg-burger
+      >
+        <!-- hamburger icon -->
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M4 7h16"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"></path>
+          <path
+            d="M4 12h16"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"></path>
+          <path
+            d="M4 17h16"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- FIXED overlay menu (stays correct even when scrolled) -->
+<div class="opg-menu" id="opg-mobile-menu" data-opg-menu aria-hidden="true">
+  <div class="opg-menu__backdrop" data-opg-menu-close></div>
+
+  <div
+    class="opg-menu__panel"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Menu"
+  >
+    <div class="opg-menu__panelHeader">
+      <a class="opg-brand opg-brand--menu" href="/" data-opg-menu-close>
+        <Image
+          src={horizontalLogo}
+          alt="OPG Direkt"
+          class="h-auto w-full max-w-xs"
+          width={500}
+          height={120}
+          style="--fit: contain; --pos: center;"
+          loading="lazy"
+          decoding="async"
+          fetchpriority="high"
+          sizes="(min-width: 500px) 500px, 100vw"
+        />
+      </a>
+
+      <button
+        class="opg-menu__close"
+        type="button"
+        aria-label="Close menu"
+        data-opg-menu-close
+      >
+        <!-- X icon -->
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M6 6l12 12"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"></path>
+          <path
+            d="M18 6L6 18"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="opg-menu__list">
+      {
+        links.map((l) => (
+          <a class="opg-menu__link" href={l.href} data-opg-menu-close>
+            {l.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="opg-menu__cta">
+      <a
+        class="opg-menu__btn opg-menu__btn--primary"
+        href="#mobilna-aplikacija"
+        data-opg-menu-close
+      >
+        Preuzmi aplikaciju
+      </a>
+      <a
+        class="opg-menu__btn opg-menu__btn--ghost"
+        href="#kontakt"
+        data-opg-menu-close
+      >
+        Zatraži prezentaciju
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Back to Top Button -->
+<button
+  id="back-to-top"
+  class="fixed bottom-8 right-8 w-12 h-12 bg-black text-white rounded-full shadow-lg hover:bg-gray-800 transition-all duration-300 opacity-0 invisible z-50 flex items-center justify-center"
+  aria-label="Back to top"
+>
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="m18 15-6-6-6 6"></path>
+  </svg>
+</button>
+
+<script is:inline>
+  const header = document.querySelector("[data-opg-header]");
+  const burger = document.querySelector("[data-opg-burger]");
+  const menu = document.querySelector("[data-opg-menu]");
+  const closeBtns = document.querySelectorAll("[data-opg-menu-close]");
+  const backToTopBtn = document.getElementById("back-to-top");
+
+  let lastY = window.scrollY;
+
+  const setScrolledState = () => {
+    const y = window.scrollY;
+
+    // Header scroll logic
+    if (y > 50) {
+      header.classList.add("is-scrolled");
+    } else {
+      header.classList.remove("is-scrolled");
+    }
+
+    // Back to top button logic
+    if (y > 300) {
+      backToTopBtn.classList.remove("opacity-0", "invisible");
+      backToTopBtn.classList.add("opacity-100", "visible");
+    } else {
+      backToTopBtn.classList.add("opacity-0", "invisible");
+      backToTopBtn.classList.remove("opacity-100", "visible");
+    }
+
+    // Hide/show header on scroll
+    if (y > lastY && y > 100) {
+      header.classList.add("scroll-down");
+    } else {
+      header.classList.remove("scroll-down");
+    }
+    lastY = y;
+  };
+
+  // Back to top functionality
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  });
+
+  // Mobile menu toggle
+  const toggleMenu = (open) => {
+    if (open) {
+      menu.setAttribute("aria-hidden", "false");
+      burger.setAttribute("aria-expanded", "true");
+      document.body.classList.add("opg-menu-open");
+    } else {
+      menu.setAttribute("aria-hidden", "true");
+      burger.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("opg-menu-open");
+    }
+  };
+
+  burger.addEventListener("click", () => toggleMenu(true));
+  closeBtns.forEach((btn) =>
+    btn.addEventListener("click", () => toggleMenu(false)),
+  );
+
+  // Close menu on Escape key
+  const closeMenu = () => toggleMenu(false);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenu();
+  });
+
+  // Close menu when switching to desktop
+  const mq = window.matchMedia("(min-width: 1024px)");
+  const onMq = () => {
+    if (mq.matches) closeMenu();
+  };
+  mq.addEventListener?.("change", onMq);
+  onMq();
+
+  setScrolledState();
+  window.addEventListener("scroll", setScrolledState, { passive: true });
+</script>
